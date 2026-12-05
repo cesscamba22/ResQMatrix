@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ResQMatrix — an interactive matrix row-reduction learning tool.">
+  <title>ResQMatrix | Matrix Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ResQMatrix home">
+      <span class="brand-mark">R</span>
+      <span>ResQ<span class="brand-accent">Matrix</span></span>
+    </a>
+    <span class="top-tag">LINEAR ALGEBRA TOOL</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> LEARN · COMPUTE · UNDERSTAND</div>
+      <h1>Make matrices <span>make sense.</span></h1>
+      <p class="hero-copy">Explore row operations and transform any supported matrix into Reduced Row Echelon Form.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">01 / INPUT</p>
+            <h2>Your matrix</h2>
+          </div>
+          <span class="limit-label">1–8 rows · 1–8 columns</span>
+        </div>
+
+        <div class="dimension-controls">
+          <label>Rows
+            <select id="rowsSelect">
+              <option>2</option><option selected>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+          <span class="dimension-x">×</span>
+          <label>Columns
+            <select id="colsSelect">
+              <option>2</option><option selected>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+          <button class="text-button" id="clearBtn" type="button">Clear</button>
+        </div>
+
+        <div id="matrixInput" class="matrix-input" aria-label="Matrix input"></div>
+        <div class="input-footer">
+          <span>Enter integers or decimals</span>
+          <button class="primary-button" id="solveBtn" type="button" disabled>
+            <span>Calculate RREF</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p id="errorMessage" class="error-message" role="alert"></p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">02 / SOLUTION</p>
+            <h2>Step-by-step solution</h2>
+          </div>
+          <span id="statusPill" class="status-pill">Waiting for input</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">[ ]</div>
+          <h3>Your solution will appear here</h3>
+          <p>Enter a matrix on the left, then select <strong>Calculate RREF</strong> to see each row operation.</p>
+        </div>
+
+        <div id="solutionArea" class="solution-area hidden">
+          <div class="step-heading">
+            <div>
+              <span id="stepCounter" class="step-counter">STEP 0</span>
+              <h3 id="stepTitle">Initial Matrix</h3>
+            </div>
+            <span id="operationType" class="operation-type">START</span>
+          </div>
+          <p id="stepDescription" class="step-description"></p>
+          <div id="matrixDisplay" class="matrix-display"></div>
+          <div class="step-controls">
+            <button id="prevBtn" class="secondary-button" type="button" disabled>← Previous</button>
+            <button id="nextBtn" class="primary-button" type="button">Next step →</button>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          <div id="metrics" class="metrics hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-strip">
+      <div><span class="info-number">01</span><p><strong>Type your entries</strong><br>Choose your matrix size and enter values.</p></div>
+      <div><span class="info-number">02</span><p><strong>Follow each operation</strong><br>See swaps, scaling, and row replacement.</p></div>
+      <div><span class="info-number">03</span><p><strong>Understand the result</strong><br>Review the RREF, rank, and pivot columns.</p></div>
+    </section>
+
+    <footer>
+      <span>ResQMatrix · Linear Algebra Learning Tool</span>
+      <span>Powered by C and WebAssembly</span>
+    </footer>
+  </main>
+
+  <script>
+    var Module = {
+      onRuntimeInitialized: function () {
+        window.resqWasmReady = true;
+        window.dispatchEvent(new Event("resq-wasm-ready"));
+      }
+    };
+  </script>
+  <script src="resqmatrix.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
